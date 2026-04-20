@@ -1,0 +1,11 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/(auth)/login/page": "app/(auth)/login/page.js",
+  "/api/auth/logout/route": "app/api/auth/logout/route.js",
+  "/page": "app/page.js",
+  "/(dashboard)/appointments/page": "app/(dashboard)/appointments/page.js",
+  "/(dashboard)/dashboard/page": "app/(dashboard)/dashboard/page.js",
+  "/(dashboard)/patients/[id]/page": "app/(dashboard)/patients/[id]/page.js",
+  "/(dashboard)/doctors/page": "app/(dashboard)/doctors/page.js",
+  "/(dashboard)/patients/page": "app/(dashboard)/patients/page.js"
+}

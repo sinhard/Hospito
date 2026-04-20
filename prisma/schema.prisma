@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  DOCTOR
+}
+
+enum AppointmentStatus {
+  SCHEDULED
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  role      Role     @default(DOCTOR)
+  doctor    DoctorProfile?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model DoctorProfile {
+  id             String        @id @default(cuid())
+  fullName       String
+  specialization String
+  phone          String?
+  userId         String        @unique
+  user           User          @relation(fields: [userId], references: [id])
+  appointments   Appointment[]
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model Patient {
+  id               String        @id @default(cuid())
+  fullName         String
+  dateOfBirth      DateTime
+  gender           String
+  phone            String
+  address          String
+  emergencyContact String
+  appointments     Appointment[]
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+}
+
+model Appointment {
+  id            String            @id @default(cuid())
+  date          DateTime
+  time          String
+  status        AppointmentStatus @default(SCHEDULED)
+  patientId     String
+  patient       Patient           @relation(fields: [patientId], references: [id])
+  doctorId      String
+  doctor        DoctorProfile     @relation(fields: [doctorId], references: [id])
+  medicalRecord MedicalRecord?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+}
+
+model MedicalRecord {
+  id            String      @id @default(cuid())
+  notes         String
+  diagnosis     String
+  prescription  String
+  appointmentId String      @unique
+  appointment   Appointment @relation(fields: [appointmentId], references: [id])
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
